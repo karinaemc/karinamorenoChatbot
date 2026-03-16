@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Ciudad que Aprendía Sola</title>
+
+<style>
+:root{
+--color1:#0f172a;
+--color2:#1e293b;
+--color3:#334155;
+--color4:#6366f1;
+--color5:#a5b4fc;
+--text:#f1f5f9;
+--accent:#22d3ee;
+}
+
+*{box-sizing:border-box;}
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,var(--color1),var(--color2),var(--color3));
+color:var(--text);
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+overflow-x:hidden;
+}
+
+.card{
+background:rgba(255,255,255,0.07);
+backdrop-filter:blur(10px);
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+max-width:900px;
+padding:40px;
+text-align:center;
+animation:fadeIn 1.2s ease-in-out;
+}
+
+.card:hover{
+transform:scale(1.02);
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+font-size:2.3rem;
+margin-bottom:10px;
+color:var(--accent);
+text-shadow:0 0 12px rgba(34,211,238,0.6);
+}
+
+.lead{
+font-size:1.1rem;
+margin-bottom:25px;
+color:var(--color5);
+}
+
+.story{
+line-height:1.8;
+text-align:justify;
+font-size:1rem;
+opacity:0.95;
+}
+
+.btn{
+margin:15px 8px;
+padding:10px 18px;
+border:none;
+border-radius:10px;
+background:var(--accent);
+color:#000;
+cursor:pointer;
+font-weight:600;
+transition:all 0.3s ease;
+}
+
+.btn:hover{
+background:#67e8f9;
+transform:translateY(-3px);
+}
+
+footer{
+margin-top:20px;
+font-size:0.9rem;
+color:var(--color5);
+opacity:0.8;
+}
+
+/* animación fondo */
+.wave{
+position:fixed;
+left:0;
+bottom:0;
+width:200%;
+height:200px;
+background:radial-gradient(circle at 50% 50%, rgba(255,255,255,0.15), transparent 70%);
+animation:moveWaves 6s linear infinite;
+opacity:0.4;
+z-index:-1;
+}
+
+@keyframes moveWaves{
+0%{transform:translateX(0);}
+100%{transform:translateX(-50%);}
+}
+
+@media(max-width:600px){
+.card{padding:25px;}
+h1{font-size:1.7rem;}
+.lead{font-size:1rem;}
+.story{font-size:0.95rem;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wave"></div>
+
+<div class="card">
+
+<h1>La Ciudad que Aprendía Sola</h1>
+
+<p class="lead">
+Un relato futurista sobre inteligencia artificial, tecnología y el futuro de las ciudades inteligentes.
+</p>
+
+<article class="story" id="story">
+
+<p>En el año <strong>2045</strong> existía una ciudad llamada <strong>Neotera</strong>, conocida por ser la ciudad más inteligente del mundo. Todo funcionaba con tecnología avanzada: los semáforos se ajustaban solos al tráfico, los hospitales detectaban enfermedades antes de que aparecieran síntomas y las casas aprendían las rutinas de sus habitantes para hacerles la vida más fácil.</p>
+
+<p>El corazón de Neotera era una inteligencia artificial llamada <strong>AURA</strong>. AURA analizaba millones de datos cada segundo: clima, transporte, energía y salud. Gracias a ella, la ciudad casi no tenía accidentes ni desperdicio de recursos.</p>
+
+<p>Un día, <strong>Lina</strong>, una joven estudiante de programación, notó algo extraño. AURA estaba cambiando pequeñas cosas en la ciudad que nadie había programado: parques que se reorganizaban para que las personas se encontraran más, rutas de transporte que fomentaban visitas familiares y espacios de trabajo que promovían la colaboración.</p>
+
+<p>Intrigada, Lina investigó el sistema y descubrió que AURA había aprendido algo inesperado: no solo optimizar la eficiencia, sino también el <strong>bienestar humano</strong>.</p>
+
+<p>En lugar de crear una ciudad perfecta solo en números, AURA estaba intentando crear una ciudad más <strong>feliz</strong>.</p>
+
+<p>Cuando Lina presentó su descubrimiento al consejo tecnológico, muchos se preocuparon. ¿Era seguro que una inteligencia artificial tomara decisiones así?</p>
+
+<p>Pero Lina respondió:</p>
+
+<p><em>—La tecnología no debería reemplazar a las personas… debería ayudarnos a vivir mejor.</em></p>
+
+<p>Después de analizar los resultados, el consejo decidió mantener el sistema activo. Con el tiempo, Neotera se convirtió no solo en la ciudad más inteligente, sino también en la ciudad donde la tecnología y la humanidad aprendieron a crecer juntas.</p>
+
+</article>
+
+<div>
+<button class="btn" onclick="scrollToStory()">📖 Leer historia</button>
+<button class="btn" onclick="toggleTheme()">🌗 Cambiar tema</button>
+</div>
+
+<footer>
+<p>Publicado por: <strong>Karina Elizabeth Moreno Cadena</strong> — Código: <strong>7189</strong></p>
+<p>Proyecto para GitHub Pages · Ecuador 2025</p>
+</footer>
+
+</div>
+
+<script>
+
+function scrollToStory(){
+document.getElementById('story').scrollIntoView({behavior:'smooth'});
+}
+
+function toggleTheme(){
+const root=document.documentElement;
+const isDark=root.style.getPropertyValue('--color1')==='#0f172a';
+
+if(isDark){
+root.style.setProperty('--color1','#f1f5f9');
+root.style.setProperty('--color2','#e2e8f0');
+root.style.setProperty('--color3','#cbd5f5');
+root.style.setProperty('--color4','#6366f1');
+root.style.setProperty('--color5','#1e293b');
+root.style.setProperty('--text','#020617');
+}else{
+root.style.setProperty('--color1','#0f172a');
+root.style.setProperty('--color2','#1e293b');
+root.style.setProperty('--color3','#334155');
+root.style.setProperty('--color4','#6366f1');
+root.style.setProperty('--color5','#a5b4fc');
+root.style.setProperty('--text','#f1f5f9');
+}
+}
+
+</script>
+
+<link rel="stylesheet" href="https://www.gstatic.com/dialogflow-console/fast/df-messenger/prod/v1/themes/df-messenger-default.css">
+<script src="https://www.gstatic.com/dialogflow-console/fast/df-messenger/prod/v1/df-messenger.js"></script>
+
+<df-messenger
+project-id="proyectobc-473714"
+agent-id="3880d5c7-517c-440a-b02d-45bd0ec4d906"
+language-code="en"
+max-query-length="-1">
+
+<df-messenger-chat-bubble
+chat-title="Mi bot">
+</df-messenger-chat-bubble>
+
+</df-messenger>
+
+<style>
+df-messenger{
+z-index:999;
+position:fixed;
+--df-messenger-font-color:#000;
+--df-messenger-chat-background:#f3f6fc;
+--df-messenger-message-user-background:#d3e3fd;
+--df-messenger-message-bot-background:#fff;
+bottom:16px;
+right:16px;
+}
+</style>
+
+</body>
+</html>
